@@ -42,6 +42,18 @@ public class Quest {
         System.out.println(name + " quest completed!");
     }
 }
+   public void failQuest() {
+    if (status == QuestStatus.NOT_STARTED) {
+        System.out.println("Start the quest first.");
+    }
+    else if (status == QuestStatus.COMPLETED) {
+        System.out.println("Quest is already completed.");
+    }
+    else {
+        status = QuestStatus.FAILED;
+        System.out.println(name + " quest failed!");
+    }
+}
    public void completeObjective() {
     if (status != QuestStatus.IN_PROGRESS) {
         System.out.println("Start the quest first.");

@@ -158,21 +158,20 @@ while (player.isAlive() && goblin.isAlive()) {
     }
 }
 
-if (player.isAlive()) {
+if (player.isAlive() && !goblin.isAlive()) {
     System.out.println("\nYou defeated the Goblin!");
+
+    goblinQuest.completeObjective();
+    goblinQuest.completeQuest();
+
 } else {
     System.out.println("\nArin has been defeated!");
+    goblinQuest.failQuest();
 }
-
-if (!goblin.isAlive()) {
-    goblinQuest.completeObjective();
-}
-
-goblinQuest.completeQuest();
 
 System.out.println("Final Quest Status: " + goblinQuest.getStatus());
-return player;    
-}
+ return player;
+    }
 public static Player loadGame() {
 
     System.out.println("Loading saved game...");
