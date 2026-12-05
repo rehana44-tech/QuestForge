@@ -22,6 +22,14 @@ public class Player{
     if (health >= 0 && health <= 100) {
         this.health = health;
     }
+    
+}
+public void heal(int amount) {
+    if (amount <= 0) {
+        return;
+    }
+
+    health = Math.min(100, health + amount);
 }
     public Weapon getWeapon(){
         return weapon;

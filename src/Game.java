@@ -116,8 +116,24 @@ while (player.isAlive() && goblin.isAlive()) {
             break;
 
         case 3:
-            System.out.println("Potion functionality coming soon!");
-            break;
+    if (player.getHealth() == 100) {
+        System.out.println("Your health is already full! Save your potion.");
+        continue;
+    }
+
+    if (inventory.hasItem("Health Potion")) {
+        int oldHealth = player.getHealth();
+
+        player.heal(30);
+        inventory.removeItem("Health Potion");
+
+        System.out.println("You used a Health Potion!");
+        System.out.println("Health restored: " + oldHealth + " -> " + player.getHealth());
+    } else {
+        System.out.println("You don't have any Health Potions!");
+        continue;
+    }
+    break;
 
         default:
             System.out.println("Invalid choice!");
